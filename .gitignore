@@ -1,7 +1,9 @@
-#Terraform
-.terraform/
+# Terraform state
 *.tfstate
 *.tfstate.*
+
+# Terraform working directory
+.terraform/
+
+# Crash logs
 crash.log
-
-
