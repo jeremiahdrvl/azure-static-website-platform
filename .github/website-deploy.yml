@@ -6,7 +6,7 @@ on:
       - main
 
     paths:
-      - 'website/**'
+      - "website/**"
 
 jobs:
 
@@ -32,11 +32,9 @@ jobs:
             }
 
       - name: Upload Website Files
-
-        run: |
-          az storage blob upload-batch 
-            --destination '$web'
-            --source website 
-            --account-name ${{ secrets.AZURE_STORAGE_ACCOUNT }}
-            --auth-mode login
-            --overwrite
+        run: az storage blob upload-batch 
+          --destination '$web'
+          --source website 
+          --account-name ${{ secrets.AZURE_STORAGE_ACCOUNT }}
+          --auth-mode login
+          --overwrite
