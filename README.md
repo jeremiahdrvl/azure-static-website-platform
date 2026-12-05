@@ -8,45 +8,45 @@ The platform hosts a static website using Azure Storage Static Website Hosting a
 
 ---
 
-## Architecture
+## Architecture Diagram
+
+![Architecture Diagram](docs/architecture-diagram.jpg)
+
+## Repository Structure
+
 ```text
-                    GitHub Repository
-                           │
-                           ▼
-
-                  GitHub Actions CI/CD
-
-                           │
-                           ▼
-
-                    Terraform IaC
-
-                           │
-                           ▼
-
-┌──────────────────────────────────────────┐
-│          Azure Resource Group            │
-│                                          │
-│  Azure Storage Static Website            │
-│              │                           │
-│              ▼                           │
-│       Azure Front Door                   │
-│              │                           │
-│              ▼                           │
-│          End Users                       │
-│                                          │
-│  Log Analytics Workspace                 │
-│              ▲                           │
-│              │                           │
-│  Diagnostic Settings                     │
-│              │                           │
-│              ▼                           │
-│       Azure Monitor                      │
-│       Metric Alerts                      │
-└──────────────────────────────────────────┘
+azure-static-website-platform/
+│
+├── terraform/
+│   │
+│   ├── backend.tf
+│   ├── providers.tf
+│   ├── main.tf
+│   ├── variables.tf
+│   ├── outputs.tf
+│   │
+│   └── modules/
+│       │
+│       ├── resource-group/
+│       ├── storage-account/
+│       ├── frontdoor/
+│       └── monitoring/
+│
+├── website/
+│   ├── index.html
+│   ├── 404.html
+│   ├── styles.css
+│   └── assets/
+|
+├── .github/
+│   └── workflows/
+│       ├── terraform.yml
+│       └── website-deploy.yml
+│
+├── docs/
+|
+└── README.md
 ```
-
----
 
 ## Features
 
@@ -110,96 +110,15 @@ The platform hosts a static website using Azure Storage Static Website Hosting a
 
 ---
 
-## Repository Structure
-
-```text
-azure-static-website-platform/
-
-│
-├── terraform/
-│   │
-│   ├── backend.tf
-│   ├── providers.tf
-│   ├── main.tf
-│   ├── variables.tf
-│   ├── outputs.tf
-│   │
-│   └── modules/
-│       │
-│       ├── resource-group/
-│       ├── storage-account/
-│       ├── frontdoor/
-│       └── monitoring/
-│
-├── website/
-│   ├── index.html
-│   ├── 404.html
-│   ├── styles.css
-│   └── assets/
-│
-├── .github/
-│   └── workflows/
-│       ├── terraform.yml
-│       └── website-deploy.yml
-│
-└── README.md
-```
-
----
-
 ## Deployed Azure Resources
 
-### Resource Group
-
-```text
-Azure Resource Group
-```
-
-Provides the logical container for all project resources.
-
-### Storage Account
-
-```text
-Azure Storage Account
-```
-
-Used for:
-
-- Static Website Hosting
-- Public Website Endpoint
-
-### Azure Front Door
-
-```text
-Azure Front Door Standard
-```
-
-Provides:
-
-- HTTPS
-- Global Routing
-- Edge Acceleration
-- Single Public Endpoint
-
-### Log Analytics Workspace
-
-```text
-Azure Log Analytics Workspace
-```
-
-Used to centralize:
-
-- Application Logs
-- Diagnostic Logs
-- Monitoring Data
-
-### Azure Monitor
-
-Provides:
-
-- Alert Rules
-- Metrics
-- Operational Visibility
+| Resource | Use / Function(s) |
+|----------|----------------|
+| Azure Resource Group | Provides the logical container for all project resources. |
+| Storage Account (StorageV2) | Static Website Hosting / Public Website Endpoint |
+| Azure Front Door | HTTPS / Global Routing / Edge Acceleration / Single Public Endpoint |
+| Log Analytics Workspace | Centralization of Application Logs / Diagnostic Logs / Monitoring Data |
+| Azure Monitor | Alert Rules / Metrics / Operational Visibility |
 
 ---
 
