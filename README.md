@@ -226,7 +226,7 @@ Notify when request latency exceeds expected values.
 
 ## Challenges and Lessons Learned
 
-Throughout development, several real-world cloud engineering challenges were encountered and resolved:
+Throughout development, several challenges were encountered and resolved:
 
 ### Azure RBAC Permissions
 
@@ -235,7 +235,7 @@ GitHub Actions initially failed to upload website content due to insufficient St
 Resolution:
 
 ```text
-Assigned Storage Blob Data Contributor role
+Assigned the 'Storage Blob Data Contributor' role to the service principal in azure CLI.
 ```
 
 ### Front Door Origin Configuration
@@ -251,12 +251,13 @@ Configured certificate_name_check_enabled
 
 ### Terraform Refactoring
 
-Converting infrastructure into reusable Terraform modules caused Terraform to plan resource destruction.
+Converting existing infrastructure into reusable Terraform modules caused Terraform to plan resource destruction.
 
 Resolution:
 
 ```text
 Migrated resource state using terraform state mv
+Re-authored main.tf to call modules & connect one modules output as input for another
 ```
 
 This preserved deployed Azure resources while transitioning to a modular architecture.
@@ -281,10 +282,10 @@ This preserved deployed Azure resources while transitioning to a modular archite
 - Azure RBAC
 
 ---
-
+<!---
 ## Future Enhancements
 
-Potential improvements:
+Potential/Future improvements:
 
 - GitHub OIDC Authentication
 - Custom Domain
@@ -294,16 +295,4 @@ Potential improvements:
 - Terraform Workspaces
 - Azure Key Vault Integration
 - Front Door Caching Rules
-
----
-
-## Author
-
-Built as part of my cloud engineering portfolio to strengthen skills in:
-
-- Terraform
-- Azure
-- Infrastructure Automation
-- Monitoring and Observability
-- Cloud Operations
-- DevOps Practices
+--->
