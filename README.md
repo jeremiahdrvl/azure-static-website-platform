@@ -12,6 +12,8 @@ The platform hosts a static website using Azure Storage Static Website Hosting a
 
 ![Architecture Diagram](docs/architecture-diagram.jpg)
 
+[Click here](docs/architecture-decisions.md) for a detailed breakdown of architecture decisions.
+
 ## Repository Structure
 
 ```text
