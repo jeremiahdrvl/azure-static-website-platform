@@ -1,6 +1,6 @@
-## Deployment Instructions
+# Deployment Instructions
 
-### Prerequisites
+## Prerequisites
 
 Install / Setup the following tools:
 
