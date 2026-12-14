@@ -7,6 +7,7 @@ This project demonstrates the deployment of a production-style static website pl
 The platform hosts a static website using Azure Storage Static Website Hosting and delivers content globally through Azure Front Door. Monitoring, diagnostics, alerting, state management, and CI/CD automation are implemented to simulate a real-world cloud infrastructure deployment.
 
 ---
+---
 
 ## Architecture Diagram
 
