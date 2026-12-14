@@ -3,5 +3,5 @@ output "website_url" {
 }
 
 output "frontdoor_url" {
-  value = module.frontdoor.enpoint_hostname
+  value = module.frontdoor.endpoint_hostname
 }
