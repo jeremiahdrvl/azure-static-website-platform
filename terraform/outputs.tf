@@ -4,4 +4,8 @@ output "website_url" {
 
 output "frontdoor_url" {
   value = module.frontdoor.endpoint_hostname
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 749e315 (fix: outputs.tf)
