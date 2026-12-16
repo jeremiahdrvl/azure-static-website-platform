@@ -3,15 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
     <title>Azure Static Website Platform</title>
 </head>
 <body>
 
-    <h1>Azure Static Website Project</h1>
+    <h1>Azure Static Website Platform</h1>
+    <p>
+        This production-style static website platform demonstrates a successful deployment on Microsoft Azure, utilizing Infrastructure as Code (IaC) principles with Terraform.
+        <br><br>
+        This platform hosts a static website using <i><b>Azure Storage Static Website Hosting</b></i> and delivers content globally through Azure Front Door. Monitoring, diagnostics, alerting, state management, and CI/CD automation are implemented to simulate a real-world cloud infrastructure deployment.
+    </p>
 
-    <p>Provisioned entirely through Terraform.</p>
+    <h2>Architecture Overview</h2>
+    <hr>
+    <div>
+        <img src="../docs/architecture-diagram.jpg" alt="Azure Infrastructure Diagram">
+    </div>
 
-    <p>Pending content</p>
+    <h2>Technologies Used</h2>
+    <hr><br>
+    <table>
+        <tr>
+            <td>Terraform</td>
+            <td>Infrastructure as Code (Iac) / Version Control (VCS)</td>
+        </tr>
+        <tr>
+            <td>Azure Storage</td>
+            <td>Static Website Hosting</td>
+        </tr>
+        <tr>
+            <td>Azure Front Door</td>
+            <td>CDN / Single Public Endpoint / HTTPS Termination</td>
+        </tr>
+        <tr>
+            <td>Azure Monitor</td>
+            <td>Diagnostic Settings / Logs & Metric Collection / Alerts </td>
+        </tr>
+        <tr>
+            <td>Log Analytics</td>
+            <td>Centralized Logs</td>
+        </tr>
+        <tr>
+            <td>GitHub Actions</td>
+            <td>CI/CD & Automation</td>
+        </tr>
+    </table>
+    <br>
 
+    <h2>Implemented Features</h2>
+    <hr>
+    <ul>
+        <li>Infrastructure as Code</li>
+        <li>Remote Terraform State</li>
+        <li>Terraform Modules</li>
+        <li>Static Website Hosting</li>
+        <li>Front Door CDN</li>
+        <li>Azure Monitor</li>
+        <li>Log Analytics</li>
+        <li>Automated Deployments</li>
+        <li>Modular Terraform Architecture</li>
+        <li>Alerting</li>
+    </ul>
+
+    <h2>Challenges & Learnings</h2>
+    <hr>
+    <ul>
+        <li>Implementation of Front Door origin configuration</li>
+        <li>Configuration of Storage Blob RBAC for GitHub Actions</li>
+        <li>Refactored Terraform resources into reusable modules</li>
+        <li>Terraform state migration using terraform state mv</li>
+        <li>Built separate CI/CD pipelines for infrastructure and website deployments</li>
+    </ul>
 </body>
 </html>
