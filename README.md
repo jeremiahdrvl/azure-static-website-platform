@@ -6,7 +6,7 @@ This project demonstrates the deployment of a production-style static website pl
 
 The platform hosts a static website using Azure Storage Static Website Hosting and delivers content globally through Azure Front Door. Monitoring, diagnostics, alerting, state management, and CI/CD automation are implemented to simulate a real-world cloud infrastructure deployment.
 
----
+<br>
 
 ## Architecture Diagram
 
@@ -14,21 +14,27 @@ The platform hosts a static website using Azure Storage Static Website Hosting a
 
 [Click here](docs/architecture-decisions.md) for a detailed breakdown of architecture decisions.
 
+<br>
+
 ## Repository Structure
 
 ```text
 azure-static-website-platform/
 │
+├── .github/
+│   └── workflows/
+│       ├── terraform.yml
+│       └── website-deploy.yml
+│
+├── docs/
+|
 ├── terraform/
-│   │
 │   ├── backend.tf
 │   ├── providers.tf
 │   ├── main.tf
-│   ├── variables.tf
 │   ├── outputs.tf
 │   │
 │   └── modules/
-│       │
 │       ├── resource-group/
 │       ├── storage-account/
 │       ├── frontdoor/
@@ -38,17 +44,13 @@ azure-static-website-platform/
 │   ├── index.html
 │   ├── 404.html
 │   ├── styles.css
-│   └── assets/
-|
-├── .github/
-│   └── workflows/
-│       ├── terraform.yml
-│       └── website-deploy.yml
-│
-├── docs/
+│   └── images/
 |
 └── README.md
 ```
+Note: Modules ( <i>resource-group, storage-account, frontdoor, and monitoring</i> ) include their own unique: main.tf, outputs.tf, and variables.tf file(s).
+
+<br>
 
 ## Features
 
@@ -94,7 +96,7 @@ azure-static-website-platform/
 - Automated content publishing
 - Terraform validation and deployment
 
----
+<br>
 
 ## Technologies Used
 
@@ -110,7 +112,7 @@ azure-static-website-platform/
 | Authentication | Azure Service Principal |
 | Version Control | Git & GitHub |
 
----
+<br>
 
 ## Deployed Azure Resources
 
@@ -122,7 +124,7 @@ azure-static-website-platform/
 | Log Analytics Workspace | Centralization of Application Logs / Diagnostic Logs / Monitoring Data |
 | Azure Monitor | Alert Rules / Metrics / Operational Visibility |
 
----
+<br>
 
 ## Terraform Backend Configuration
 
@@ -135,7 +137,7 @@ Benefits include:
 - State locking support
 - Persistent infrastructure tracking
 
----
+<br>
 
 ## CI/CD Pipelines
 
@@ -160,8 +162,6 @@ Triggered by:
 Terraform code changes
 ```
 
----
-
 ### Website Deployment Workflow
 
 File:
@@ -182,7 +182,7 @@ Triggered by:
 Changes within the website directory
 ```
 
----
+<br>
 
 ## Monitoring Configuration
 
@@ -204,7 +204,7 @@ Collected Logs:
 
 All telemetry is forwarded to the Log Analytics Workspace.
 
----
+<br>
 
 ## Alerting Configuration
 
@@ -224,7 +224,7 @@ Purpose:
 Notify when request latency exceeds expected values.
 ```
 
----
+<br>
 
 ## Challenges and Lessons Learned
 
@@ -264,7 +264,7 @@ Re-authored main.tf to call modules & connect one modules output as input for an
 
 This preserved deployed Azure resources while transitioning to a modular architecture.
 
----
+<br>
 
 ## Skills Demonstrated
 
