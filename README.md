@@ -1,6 +1,6 @@
 # Azure Static Website Platform with Terraform
 
-## Project Overview
+## I. Project Overview
 
 This project demonstrates the deployment of a production-style static website platform on Microsoft Azure using Infrastructure as Code (IaC) principles with Terraform.
 
@@ -8,7 +8,7 @@ The platform hosts a static website using Azure Storage Static Website Hosting a
 
 <br>
 
-## Architecture Diagram
+## II. Architecture Diagram
 
 ![Architecture Diagram](docs/architecture-diagram.jpg)
 
@@ -16,7 +16,7 @@ The platform hosts a static website using Azure Storage Static Website Hosting a
 
 <br>
 
-## Repository Structure
+## III. Repository Structure
 
 ```text
 azure-static-website-platform/
@@ -52,7 +52,7 @@ Note: Modules ( <i>resource-group, storage-account, frontdoor, and monitoring</i
 
 <br>
 
-## Features
+## IV. Features
 
 ### Infrastructure as Code
 
@@ -98,7 +98,7 @@ Note: Modules ( <i>resource-group, storage-account, frontdoor, and monitoring</i
 
 <br>
 
-## Technologies Used
+## V. Technologies Used
 
 | Category | Technology |
 |-----------|------------|
@@ -114,7 +114,7 @@ Note: Modules ( <i>resource-group, storage-account, frontdoor, and monitoring</i
 
 <br>
 
-## Deployed Azure Resources
+## VI. Deployed Azure Resources
 
 | Resource | Use / Function(s) |
 |----------|----------------|
@@ -126,7 +126,7 @@ Note: Modules ( <i>resource-group, storage-account, frontdoor, and monitoring</i
 
 <br>
 
-## Terraform Backend Configuration
+## VII. Terraform Backend Configuration
 
 Terraform state is stored remotely in Azure Storage rather than locally.
 
@@ -139,7 +139,7 @@ Benefits include:
 
 <br>
 
-## CI/CD Pipelines
+## VIII. CI/CD Pipelines
 
 ### Terraform Deployment Workflow
 
@@ -184,7 +184,7 @@ Changes within the website directory
 
 <br>
 
-## Monitoring Configuration
+## IX. Monitoring Configuration
 
 Diagnostic settings are configured for:
 
@@ -206,7 +206,7 @@ All telemetry is forwarded to the Log Analytics Workspace.
 
 <br>
 
-## Alerting Configuration
+## X. Alerting Configuration
 
 ### Storage Availability Alert
 
@@ -226,7 +226,7 @@ Notify when request latency exceeds expected values.
 
 <br>
 
-## Challenges and Lessons Learned
+## XI. Challenges and Lessons Learned
 
 Throughout development, several challenges were encountered and resolved:
 
@@ -266,7 +266,7 @@ This preserved deployed Azure resources while transitioning to a modular archite
 
 <br>
 
-## Skills Demonstrated
+## XII. Skills Demonstrated
 
 - Azure Administration
 - Terraform
